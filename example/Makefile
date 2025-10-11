@@ -133,13 +133,13 @@ check_updated_binaries:
 	@echo "Checking if Rust dedicated server needs update..."
 	@if ../update_check.py --rustserver $(RUSTSERVER) --steamcmd $(STEAMCMD) ; then \
 		echo "No server update needed, you are on the latest release." ; \
-		exit 0 ; \
+		exit 1 ; \
 	else \
 		echo "Update needed, your server binaries are out of date." ; \
-		exit 1 ; \
+		exit 0 ; \
 	fi
 
-check_updated_protocol:
+download_rust_global:
 	# Ok, now check if the protocol has changed and warn if we need critical update
 	@echo "Checking for critical protocol updates"
 
@@ -153,6 +153,7 @@ check_updated_protocol:
 	@echo "RustDedicated_Data/Managed/Rust.Global.dll" > rust_global_filelist.txt && \
 		$(DEPODOWNLOADER) -app 258550 -depot 258552 -filelist rust_global_filelist.txt
 
+check_updated_protocol: download_rust_global
 	@if [ ! -f $(wildcard ./depots/258552/*/RustDedicated_Data/Managed/Rust.Global.dll) ]; then \
 		echo "Error: Could not find Rust.Global.dll downloaded from steam." ; \
 		exit 1 ; \
