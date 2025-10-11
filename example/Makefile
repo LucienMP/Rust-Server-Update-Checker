@@ -187,6 +187,6 @@ reboot_server_at_regular_time:
 
 clean:
 	@echo "Cleaning up..."
-	rm -rf DepotDownloader rcon-cli depots rust_global_filelist.txt build/docker/.env
+	rm -rf DepotDownloader rcon-cli depots rust_global_filelist.txt
 
 all: help
